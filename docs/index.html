@@ -1,943 +1,1380 @@
 <!DOCTYPE html>
+<!-- Match Media · Sitio estático (HTML + CSS, sin JavaScript) · v3 · 2026-12 -->
 <html lang="es">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Match Media — Framing the Match</title>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --cream:  #F5F1DC;
-  --blue:   #0046FF;
-  --orange: #FF8040;
-  --ink:    #1A150E;
-  --carbon: #2B2B2B;
-  --white:  #FAFAF5;
-  --faded:  #8A8070;
-  --rule:   rgba(26,21,14,0.09);
-}
-html { scroll-behavior: smooth; }
-body {
-  background: var(--white);
-  color: var(--ink);
-  font-family: 'Barlow', sans-serif;
-  font-size: 16px; line-height: 1.65;
-  overflow-x: hidden;
-}
-
-/* ══ NAV ══ */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
-  height: 54px; background: var(--ink);
-  border-bottom: 3px solid var(--orange);
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 40px;
-}
-.logo-container { display: flex; align-items: center; height: 38px; }
-.logo-placeholder {
-  font-family: 'Oswald', sans-serif;
-  font-weight: 700; font-size: 1rem;
-  letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--cream);
-  border: 1px dashed rgba(255,128,64,0.45);
-  padding: 5px 14px;
-  display: flex; align-items: center; gap: 6px;
-  white-space: nowrap;
-  
-}
-.logo-placeholder em { color: var(--orange); font-style: normal; font-size: 0.7rem; }
-.nav-links { display: flex; gap: 24px; list-style: none; align-items: center; }
-.nav-links a {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.8rem; font-weight: 600;
-  letter-spacing: 0.3em; text-transform: uppercase;
-  color: rgba(245,241,220,0.45); text-decoration: none;
-  transition: color .2s;
-}
-.nav-links a:hover { color: var(--orange); }
-.nav-cta {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.8rem; font-weight: 700;
-  letter-spacing: 0.35em; text-transform: uppercase;
-  color: var(--ink); background: var(--orange);
-  padding: 8px 18px; text-decoration: none;
-  transition: background .2s; white-space: nowrap;
-}
-.nav-cta:hover { background: var(--cream); }
-
-/* ══ HERO ══ */
-#hero {
-  min-height: 100vh; padding-top: 54px;
-  position: relative; overflow: hidden;
-  display: flex; align-items: stretch;
-}
-.hero-bg { position: absolute; inset: 0; z-index: 0; }
-.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
-.hero-bg::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(105deg, rgba(26,21,14,0.93) 0%, rgba(26,21,14,0.7) 55%, rgba(0,70,255,0.2) 100%);
-}
-.hero-inner {
-  position: relative; z-index: 2;
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 80px 48px 120px; max-width: 720px;
-}
-.hero-eyebrow {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.75rem; font-weight: 700;
-  letter-spacing: 0.5em; text-transform: uppercase;
-  color: var(--orange);
-  display: flex; align-items: center; gap: 14px;
-  margin-bottom: 36px;
-  opacity: 0; animation: fadeUp .6s .1s ease forwards;
-}
-.hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--orange); }
-.hero-logo-wrap {
-  margin-bottom: 32px;
-  opacity: 0; animation: fadeUp .6s .25s ease forwards;
-}
-.hero-slogan {
-  font-family: 'Oswald', sans-serif; font-weight: 700;
-  font-size: clamp(48px, 7.5vw, 104px);
-  line-height: 0.88; text-transform: uppercase;
-  letter-spacing: 0.02em; color: var(--white);
-  margin-bottom: 24px;
-  opacity: 0; animation: fadeUp .6s .4s ease forwards;
-}
-.hero-slogan em { font-style: normal; color: var(--orange); }
-.hero-slogan .light { font-weight: 200; color: rgba(245,241,220,0.38); }
-.hero-desc {
-  font-size: clamp(14px, 1.2vw, 16px); font-weight: 300;
-  color: rgba(245,241,220,0.58); max-width: 500px; line-height: 1.8;
-  margin-bottom: 44px;
-  opacity: 0; animation: fadeUp .6s .55s ease forwards;
-}
-.hero-desc strong { color: var(--cream); font-weight: 500; }
-.hero-actions { opacity: 0; animation: fadeUp .6s .7s ease forwards; }
-.btn-primary {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 1rem; font-weight: 700;
-  letter-spacing: 0.35em; text-transform: uppercase;
-  color: var(--ink); background: var(--orange);
-  padding: 18px 36px; text-decoration: none;
-  display: inline-flex; align-items: center; gap: 12px;
-  transition: background .2s, transform .2s;
-}
-.btn-primary:hover { background: var(--cream); transform: translateY(-2px); }
-.btn-primary::after { content: '→'; font-size: 16px; letter-spacing: 0; }
-
-/* Ticker */
-.hero-ticker {
-  position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
-  background: var(--orange); padding: 10px 0; overflow: hidden;
-}
-.ticker-track {
-  display: flex; white-space: nowrap;
-  animation: ticker 30s linear infinite;
-  width: max-content;
-}
-.ticker-item {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.75rem; font-weight: 700;
-  letter-spacing: 0.35em; text-transform: uppercase;
-  color: var(--ink); padding: 0 28px; flex-shrink: 0;
-}
-.ticker-dot { color: rgba(26,21,14,0.3); margin-left: 4px; }
-@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-/* ══ SHARED ══ */
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
-.sec-label {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 1rem; font-weight: 700;
-  letter-spacing: 0.45em; text-transform: uppercase;
-  color: var(--orange);
-  display: flex; align-items: center; gap: 16px;
-  margin-bottom: 56px;
-}
-.sec-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
-.sec-label.light::after { background: rgba(245,241,220,0.1); }
-
-/* ══ BLOQUE 2: NUESTRA HISTORIA ══ */
-#origen { padding: 120px 0; background: var(--white); }
-.origen-grid { display: grid; grid-template-columns: 5fr 4fr; gap: 80px; align-items: start; }
-.origen-headline {
-  font-family: 'Oswald', sans-serif; font-weight: 700;
-  font-size: clamp(34px, 4.2vw, 58px);
-  line-height: 0.92; text-transform: uppercase;
-  color: var(--ink); margin-bottom: 32px;
-}
-.origen-headline span { color: var(--orange); }
-.origen-text { font-size: 0.95rem; font-weight: 300; color: var(--carbon); line-height: 1.85; margin-bottom: 20px; }
-.origen-text strong { font-weight: 600; color: var(--ink); }
-.origen-text em { font-style: italic; color: var(--faded); }
-.mv-stack { display: flex; flex-direction: column; }
-.mv-item { padding: 28px 0; border-top: 1px solid var(--rule); }
-.mv-item:last-child { border-bottom: 1px solid var(--rule); }
-.mv-tag {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.85rem; font-weight: 700;
-  letter-spacing: 0.4em; text-transform: uppercase;
-  color: var(--blue); display: block; margin-bottom: 10px;
-}
-.mv-body {
-  font-family: 'Oswald', sans-serif; font-weight: 400;
-  font-size: clamp(16px, 1.7vw, 21px); line-height: 1.45; color: var(--ink);
-}
-.mv-body strong { font-weight: 600; }
-
-/* ══ BLOQUE 3: POR QUÉ MATCH MEDIA ══ */
-#porque { padding: 120px 0; background: var(--ink); position: relative; overflow: hidden; }
-#porque::before {
-  content: 'MATCH';
-  position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%,-50%);
-  font-family: 'Oswald', sans-serif; font-weight: 900;
-  font-size: clamp(140px, 22vw, 320px);
-  color: rgba(245,241,220,0.022);
-  letter-spacing: -0.04em; white-space: nowrap;
-  pointer-events: none; line-height: 1; user-select: none;
-}
-.porque-intro { max-width: 680px; margin-bottom: 64px; }
-.porque-headline {
-  font-family: 'Oswald', sans-serif; font-weight: 700;
-  font-size: clamp(36px, 5vw, 64px);
-  line-height: 0.92; text-transform: uppercase;
-  color: var(--cream); margin-bottom: 20px;
-}
-.porque-headline em { font-style: normal; color: var(--orange); }
-.porque-sub {
-  font-size: 0.95rem; font-weight: 300;
-  color: rgba(245,241,220,0.55); line-height: 1.8;
-}
-.porque-sub strong { color: var(--cream); font-weight: 500; }
-
-.match-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; }
-.match-card {
-  padding: 48px 36px 56px; position: relative; overflow: hidden;
-  cursor: default; transition: transform .35s;
-}
-.match-card:hover { transform: translateY(-6px); }
-.match-card:nth-child(1) { background: rgba(0,70,255,0.14); border-top: 3px solid var(--blue); }
-.match-card:nth-child(2) { background: rgba(255,128,64,0.10); border-top: 3px solid var(--orange); }
-.match-card:nth-child(3) { background: rgba(245,241,220,0.04); border-top: 3px solid rgba(245,241,220,0.18); }
-.match-bg-num {
-  font-family: 'Oswald', sans-serif; font-weight: 900;
-  font-size: 28px; line-height: 1;
-  color: rgba(245,241,220,0.12);
-  position: absolute; bottom: 16px; right: 20px;
-  user-select: none;
-}
-.match-tag {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.75rem; font-weight: 700;
-  letter-spacing: 0.45em; text-transform: uppercase;
-  display: block; margin-bottom: 16px;
-}
-.match-card:nth-child(1) .match-tag { color: var(--blue); }
-.match-card:nth-child(2) .match-tag { color: var(--orange); }
-.match-card:nth-child(3) .match-tag { color: rgba(245,241,220,0.3); }
-.match-title {
-  font-family: 'Oswald', sans-serif; font-weight: 700;
-  font-size: clamp(30px, 3.2vw, 46px);
-  line-height: 0.92; text-transform: uppercase; color: var(--cream); margin-bottom: 4px;
-}
-.match-subtitle {
-  font-family: 'Oswald', sans-serif; font-weight: 300;
-  font-size: clamp(14px, 1.5vw, 19px);
-  text-transform: uppercase; letter-spacing: 0.1em;
-  color: rgba(245,241,220,0.28); margin-bottom: 20px;
-}
-.match-rule { width: 24px; height: 2px; margin-bottom: 16px; }
-.match-card:nth-child(1) .match-rule { background: var(--blue); }
-.match-card:nth-child(2) .match-rule { background: var(--orange); }
-.match-card:nth-child(3) .match-rule { background: rgba(245,241,220,0.2); }
-.match-body { font-size: 0.85rem; color: rgba(245,241,220,0.5); line-height: 1.75; }
-.match-body strong { color: var(--cream); font-weight: 600; }
-
-/* ══ BLOQUE 4: GALERÍA — 4 fotos asimétricas ══ */
-#galeria { padding: 120px 0; background: var(--white); }
-.gal-intro {
-  display: flex; align-items: flex-end;
-  justify-content: space-between; gap: 40px; margin-bottom: 48px;
-}
-.gal-headline {
-  font-family: 'Oswald', sans-serif; font-weight: 700;
-  font-size: clamp(32px, 4.5vw, 60px);
-  line-height: 0.9; text-transform: uppercase; color: var(--ink);
-}
-.gal-headline span { color: var(--orange); display: block; }
-.gal-tagline {
-  font-family: 'Barlow', sans-serif;
-  font-size: 0.9rem; font-weight: 300; font-style: italic;
-  color: var(--faded); line-height: 1.7;
-  max-width: 280px; flex-shrink: 0;
-}
-.social-links {
-    background: var(--white);
-    padding: 40px;
-    border-radius: 15px;
-    box-shadow: 0 10px 15px var(--rule);
-    display: flex;
-    gap: 30px;
-    align-items: center;
-    border: 2px solid var(--rule);
-}
-
-.social-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.social-link i {
-    font-size: 50px;
-    margin-bottom: 10px;
-    transition: transform 0.3s ease, color 0.3s ease;
-}
-
-.social-link span {
-    font-size: 16px;
-    font-weight: bold;
-    color: var(--ink);
-    transition: color 0.3s ease;
-}
-
-/* Instagram styling */
-.instagram-link i {
-    color: var(--orange);
-}
-
-.instagram-link:hover i {
-    transform: scale(1.2) rotate(5deg);
-    color: var(--blue);
-}
-
-.instagram-link:hover span {
-    color: var(--orange);
-}
-
-/* Portfolio styling */
-.portfolio-link i {
-    color: var(--blue);
-}
-
-.portfolio-link:hover i {
-    transform: scale(1.2) rotate(-5deg);
-    color: var(--orange);
-}
-
-.portfolio-link:hover span {
-    color: var(--blue);
-}
-
-@media (max-width: 600px) {
-    .social-links {
-        flex-direction: column;
-        gap: 20px;
-        padding: 30px;
-    }
-
-    .social-link i {
-        font-size: 40px;
-    }
-
-    .social-link span {
-        font-size: 14px;
-    }
-}
-
-.gal-grid {
-  display: grid;
-  grid-template-columns: 2fr 1.2fr;
-  grid-template-rows: repeat(3, auto);
-  gap: 4px;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-.gal-cell { position: relative; overflow: hidden; }
-.gal-cell img {
-  width: 100%; height: 100%;
-  object-fit: cover; display: block;
-  transition: transform .7s ease;
-}
-.gal-cell:hover img { transform: scale(1.04); }
-
-.gc-a { grid-column:1; grid-row:1; min-height: 520px; } 
-.gc-b { grid-column:2; grid-row:1; min-height: 520px; } 
-.gc-c { grid-column:1; grid-row:2; min-height: 400px; } 
-.gc-d { grid-column:2; grid-row:2; min-height: 400px; }
-.gc-e { grid-column:1; grid-row:3; min-height: 400px; }
-.gc-f { grid-column:2; grid-row:3; min-height: 400px; }
-
-
-.gc-a img { object-position: center top; }
-.gc-b img { object-position: center top; }
-.gc-c img { object-position: center 25%; }
-.gc-d img { object-position: center top; }
-.gc-e img { object-position: center top; }
-.gc-f img { object-position: center top; }
-
-
-/* Hover captions — slide up */
-.gal-cap {
-  position: absolute; bottom: 0; left: 0; right: 0;
-  background: linear-gradient(transparent, rgba(26,21,14,0.90));
-  padding: 60px 22px 20px;
-  transform: translateY(100%);
-  transition: transform .4s ease; z-index: 2;
-}
-.gal-cell:hover .gal-cap { transform: translateY(0); }
-
-/* Línea 1: deporte + ubicación — naranja, mayúsculas */
-.gal-cap-tag {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.72rem; font-weight: 700;
-  letter-spacing: 0.4em; text-transform: uppercase;
-  color: var(--orange); display: block; margin-bottom: 5px;
-}
-/* Línea 2: descripción del momento — blanco */
-.gal-cap-title {
-  font-family: 'Oswald', sans-serif; font-weight: 600;
-  font-size: clamp(13px, 1.4vw, 16px);
-  text-transform: uppercase; letter-spacing: 0.05em;
-  color: var(--cream); line-height: 1.2; margin-bottom: 6px;
-}
-/* Línea 3: crédito © — gris, monospace */
-.gal-cap-credit {
-  font-family: 'Courier Prime', monospace; font-style: italic;
-  font-size: 0.72rem; color: rgba(245,241,220,0.38);
-}
-
-/* Stamp de agencia — neutral, sin nombre de fotógrafo */
-.gal-stamp {
-  position: absolute; top: 24px; left: -12px; z-index: 3;
-  background: var(--orange); color: var(--ink);
-  font-family: 'Oswald', sans-serif; font-weight: 700;
-  font-size: 0.62rem; letter-spacing: 0.4em; text-transform: uppercase;
-  padding: 8px 40px; transform: rotate(-1.5deg);
-  box-shadow: 3px 3px 0 rgba(0,0,0,0.2); pointer-events: none;
-}
-
-/* ══ BLOQUE 5: TRABAJEMOS JUNTOS ══ */
-#contacto { padding: 120px 0; background: var(--cream); }
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-.c-headline {
-  font-family: 'Oswald', sans-serif; font-weight: 700;
-  font-size: clamp(40px, 5.5vw, 72px);
-  line-height: 0.88; text-transform: uppercase;
-  color: var(--ink); margin-bottom: 10px; letter-spacing: 0.01em;
-}
-.c-headline em { font-style: normal; color: var(--orange); display: block; }
-.c-headline-sub {
-  font-family: 'Courier Prime', monospace; font-style: italic;
-  font-size: 0.9rem; color: var(--faded);
-  letter-spacing: 0.05em; margin-bottom: 28px; display: block;
-}
-.contact-left p { font-size: 0.95rem; color: var(--carbon); line-height: 1.75; margin-bottom: 20px; }
-
-/* Bloque email imponente */
-.c-email-block {
-  margin-top: 16px;
-  padding: 20px 24px;
-  background: var(--ink);
-  display: flex; flex-direction: column; gap: 6px;
-}
-.c-email-label {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.75rem; font-weight: 700;
-  letter-spacing: 0.5em; text-transform: uppercase;
-  color: rgba(245,241,220,0.3);
-}
-.c-email {
-  font-family: 'Oswald', sans-serif; font-weight: 600;
-  font-size: clamp(14px, 1.6vw, 20px);
-  text-transform: uppercase; letter-spacing: 0.06em;
-  color: var(--orange); text-decoration: none;
-  transition: color .2s;
-}
-.c-email:hover { color: var(--cream); }
-
-/* FAQ */
-.faq-stack { display: flex; flex-direction: column; }
-.faq-item { border-top: 1px solid rgba(26,21,14,0.1); overflow: hidden; }
-.faq-item:last-child { border-bottom: 1px solid rgba(26,21,14,0.1); }
-.faq-q {
-  width: 100%; background: none; border: none; cursor: pointer;
-  display: flex; align-items: flex-start; justify-content: space-between;
-  gap: 16px; padding: 20px 0; text-align: left;
-}
-.faq-q-text {
-  font-family: 'Oswald', sans-serif; font-weight: 500;
-  font-size: clamp(14px, 1.4vw, 17px);
-  text-transform: uppercase; letter-spacing: 0.04em;
-  color: var(--ink); line-height: 1.2;
-}
-.faq-icon {
-  font-family: 'Courier Prime', monospace; font-size: 1.1rem;
-  color: var(--orange); flex-shrink: 0;
-  transition: transform .3s; line-height: 1; margin-top: 2px;
-}
-.faq-item.open .faq-icon { transform: rotate(45deg); }
-.faq-a {
-  max-height: 0; overflow: hidden;
-  transition: max-height .4s ease, padding .3s ease;
-  font-size: 0.9rem; color: var(--carbon); line-height: 1.75; padding: 0;
-}
-.faq-item.open .faq-a { max-height: 220px; padding: 0 0 20px; }
-
-/* ══ FOOTER ══ */
-footer {
-  background: var(--ink);
-  border-top: 3px solid var(--orange);
-  padding: 28px 40px;
-  display: flex; align-items: center;
-  justify-content: space-between; flex-wrap: wrap; gap: 14px;
-}
-/* "MATCH MEDIA" sin AGENCY */
-.footer-brand {
-  font-family: 'Oswald', sans-serif; font-weight: 700;
-  font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em;
-  color: var(--cream);
-}
-.footer-brand span { color: var(--orange); }
-/* Slogan con mucho más peso */
-.footer-slogan {
-  font-family: 'Oswald', sans-serif; font-weight: 600;
-  font-size: clamp(16px, 1.8vw, 22px);
-  font-style: italic; letter-spacing: 0.08em;
-  color: rgba(245,241,220,0.65);
-}
-.footer-info {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.7rem; font-weight: 600;
-  letter-spacing: 0.35em; text-transform: uppercase;
-  color: rgba(245,241,220,0.18);
-}
-
-/* ══ ANIMACIONES ══ */
-@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
-
-/* ══ RESPONSIVE ══ */
-@media (max-width: 960px) {
-  nav { padding: 0 20px; }
-  .nav-links, .nav-cta { display: none; }
-  .wrap { padding: 0 24px; }
-  .hero-inner { padding: 60px 24px 100px; }
-  .origen-grid { grid-template-columns: 1fr; gap: 48px; }
-  .match-grid { grid-template-columns: 1fr; gap: 3px; }
-  .gal-grid { grid-template-columns: 1fr 1fr; }
-  .gc-a, .gc-b, .gc-c, .gc-d, .gc-e, .gc-f { min-height: 300px; }
-  .contact-grid { grid-template-columns: 1fr; gap: 52px; }
-  footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; gap: 10px; }
-  .gal-intro { flex-direction: column; align-items: flex-start; }
-}
-@media (max-width: 580px) {
-  .gal-grid { grid-template-columns: 1fr; }
-  .gc-a, .gc-b, .gc-c, .gc-d, .gc-e, .gc-f { grid-column: 1; min-height: 280px; }
-  .hero-slogan { font-size: clamp(40px, 12vw, 64px); }
-}
-
-.hamburger {
-  display: none;
-  font-size: 30px;
-  cursor: pointer;
-}
-
-.mobile-menu {
-  display: none;
-  flex-direction: column;
-  background: #fff;
-  position: absolute;
-  top: 80px;
-  left: 0;
-  width: 100%;
-  z-index: 9999;
-}
-
-.mobile-menu.active {
-  display: flex;
-}
-
-@media (max-width: 768px) {
-
-  .nav-links {
-      display: none;
-  }
-
-  .hamburger {
-      display: block;
-  }
-}
-</style>
-</head>
-<body>
-
-<!-- NAV -->
-<nav>
-  <div class="logo-container">
-    <div class="logo-placeholder">M<em>·</em>M &nbsp;MATCH MEDIA</div>
-  </div>
-  <ul class="nav-links">
-    <li><a href="#hero">Inicio</a></li>
-    <li><a href="#origen">Nuestra Historia</a></li>
-    <li><a href="#porque">¿Por qué MM?</a></li>
-    <li><a href="#galeria">Galería</a></li>
-    <li><a href="#contacto">Contacto</a></li>
-    <li target="_blank"><a href="https://matchmediaagency.pic-time.com/client" target="_blank">Tienda Digital</a></li>
-  </ul>
-  <a href="#contacto" class="nav-cta">Cotizar</a>
-
-  <div class="hamburger">
-    ☰
-  </div>
-
-  <div class="mobile-menu">
-    <li><a href="#hero">Inicio</a></li>
-    <li><a href="#origen">Nuestra Historia</a></li>
-    <li><a href="#porque">¿Por qué MM?</a></li>
-    <li><a href="#galeria">Galería</a></li>
-    <li><a href="#contacto">Contacto</a></li>
-    <li target="_blank"><a href="https://matchmediaagency.pic-time.com/client" target="_blank">Tienda Digital</a></li>
-  </div>
-</nav>
-
-<!-- BLOQUE 1: HERO -->
-<section id="hero">
-  <div class="hero-bg">
-    <img src="./assets/DSC_9913.jpg" alt="Celebración touchdown — Borregos TEC MTY">
-  </div>
-  <div class="hero-inner">
-    <div class="hero-eyebrow">Agencia Internacional · Fotografía Deportiva</div>
-    <div class="hero-logo-wrap">
-      <div class="logo-placeholder" style="font-size:1.2rem;letter-spacing:0.22em;border-color:rgba(255,128,64,0.3);">
-        M<em style="color:var(--orange);font-style:normal;">·</em>M &nbsp;MATCH MEDIA
-      </div>
-    </div>
-    <h1 class="hero-slogan">
-      <em>Framing</em><br>
-      <span class="light">the</span> match.
-    </h1>
-    <!-- PUNTO 1: eliminada la oración final del párrafo -->
-    <p class="hero-desc">
-      Fotografiamos el deporte desde adentro. <strong>El músculo que tiembla antes del arranque, el rostro que se quiebra antes de que el marcador lo confirme.</strong>
-    </p>
-    <div class="hero-actions">
-      <a href="https://www.instagram.com/matchmedia_agency/" class="btn-primary" target="_blank">Ver nuestro trabajo</a>
-    </div>
-  </div>
-  <div class="hero-ticker">
-    <div class="ticker-track">
-      <span class="ticker-item">Running &amp; Trail <span class="ticker-dot">·</span></span>
-      <span class="ticker-item">Basketball <span class="ticker-dot">·</span></span>
-      <span class="ticker-item">Fotografía Editorial <span class="ticker-dot">·</span></span>
-      <span class="ticker-item">Fútbol Americano <span class="ticker-dot">·</span></span>
-      <span class="ticker-item">Eventos Multidisciplinarios <span class="ticker-dot">·</span></span>
-      <span class="ticker-item">Soccer &amp; Pro Sports <span class="ticker-dot">·</span></span>
-      <span class="ticker-item">Running &amp; Trail <span class="ticker-dot">·</span></span>
-      <span class="ticker-item">Basketball <span class="ticker-dot">·</span></span>
-      <span class="ticker-item">Fotografía Editorial <span class="ticker-dot">·</span></span>
-      <span class="ticker-item">Fútbol Americano <span class="ticker-dot">·</span></span>
-      <span class="ticker-item">Eventos Multidisciplinarios <span class="ticker-dot">·</span></span>
-      <span class="ticker-item">Soccer &amp; Pro Sports <span class="ticker-dot">·</span></span>
-    </div>
-  </div>
-</section>
-
-<!-- BLOQUE 2: NUESTRA HISTORIA -->
-<section id="origen">
-  <div class="wrap">
-    <p class="sec-label">Nuestra Historia</p>
-    <div class="origen-grid">
-      <div>
-        <h2 class="origen-headline">
-          Nació de un momento de <span>honestidad</span> profesional.
-        </h2>
-        <p class="origen-text">
-          Match Media no nace de una estrategia corporativa. Nace del instante en que fotógrafos con trayectoria probada decidieron que <strong>el camino prestado ya no era suficiente.</strong>
-        </p>
-        <p class="origen-text">
-          Lo que nos mueve no es la imagen técnicamente perfecta. Es la <em>esencia del esfuerzo</em>: <strong>narramos el deporte desde adentro</strong> — desde el estadio universitario que ruge hasta la pista donde alguien cruza su primera meta con los brazos en alto.
-        </p>
-        <p class="origen-text">
-          Somos una agencia internacional de fotografía y medios deportivos. Cubrimos todo tipo de disciplinas porque <strong>el deporte no entiende de jerarquías.</strong>
-        </p>
-      </div>
-      <div class="mv-stack">
-        <div class="mv-item">
-          <span class="mv-tag">Misión</span>
-          <p class="mv-body">Capturar la <strong>narrativa auténtica del esfuerzo humano</strong> en el deporte, construyendo un vínculo personal con cada atleta para revelar la historia que existe más allá del marcador.</p>
-        </div>
-        <div class="mv-item">
-          <span class="mv-tag">Visión</span>
-          <p class="mv-body">Ser el <strong>referente global</strong> en cobertura emocional y técnica de eventos deportivos, reconocidos por convertir cada imagen en un documento histórico de la condición humana en competencia.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BLOQUE 3: POR QUÉ MATCH MEDIA -->
-<section id="porque">
-  <div class="wrap">
-    <p class="sec-label light">¿Por qué Match Media?</p>
-    <div class="porque-intro">
-      <h2 class="porque-headline">
-        Nuestro nombre<br>no es <em>casualidad.</em>
-      </h2>
-      <!-- PUNTO 2: sin subtítulo duplicado, párrafo corregido -->
-      <p class="porque-sub">
-        <strong>Match</strong> condensa en una sola palabra lo que somos: la promesa con el cliente, la cobertura del partido — del evento deportivo — y la obsesión por ese <strong>instante único que no se repite.</strong>
-      </p>
-    </div>
-    <div class="match-grid">
-      <div class="match-card">
-        <span class="match-tag">El Vínculo</span>
-        <h3 class="match-title">Match</h3>
-        <p class="match-subtitle">con el cliente</p>
-        <div class="match-rule"></div>
-        <p class="match-body">La promesa de un <strong>match perfecto con el cliente</strong>: entender su historia antes de levantar el lente. El fotógrafo como puente entre el atleta y su audiencia.</p>
-        <span class="match-bg-num">I</span>
-      </div>
-      <div class="match-card">
-        <span class="match-tag">La Cobertura</span>
-        <h3 class="match-title">Match</h3>
-        <p class="match-subtitle">el partido</p>
-        <div class="match-rule"></div>
-        <p class="match-body">La cobertura integral de <strong>matches, partidos y eventos</strong>. Estamos en el campo, el gimnasio, la pista, el estadio. La acción es nuestro hábitat.</p>
-        <span class="match-bg-num">II</span>
-      </div>
-      <div class="match-card">
-        <span class="match-tag">El Instante</span>
-        <h3 class="match-title">Match</h3>
-        <p class="match-subtitle">point</p>
-        <div class="match-rule"></div>
-        <p class="match-body">La tensión del <strong>match point</strong>: el instante donde la técnica y la emoción colisionan. El disparo que no se puede repetir.</p>
-        <span class="match-bg-num">III</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BLOQUE 4: GALERÍA — 4 fotos, layout asimétrico -->
-<section id="galeria">
-  <div class="wrap">
-    <p class="sec-label">Galería Editorial</p>
-    <div class="gal-intro">
-      <h2 class="gal-headline">
-        El campo<br>es nuestro<br><span>estudio.</span>
-      </h2>
-      <!-- PUNTO 3: nueva narrativa de marca, sin nombres de fotógrafo -->
-      <p class="gal-tagline">
-        Nuestra identidad es el boleto de entrada a la acción, capturado de por vida a través del lente editorial de nuestros fotógrafos.
-      </p>
-    </div>
-
-    <div class="gal-grid">
-
-      <div class="gal-cell gc-a">
-        <div class="gal-stamp">Match Media</div>
-        <img src="./assets/DSC_9693-2.jpg"
-             alt="Carrera de anotación — Borregos TEC MTY">
-        <div class="gal-cap">
-          <span class="gal-cap-tag">Fútbol Americano — Estadio Borregos, MTY</span>
-          <div class="gal-cap-title">Carrera de anotación</div>
-          <div class="gal-cap-credit">© Israel Cueto — Match Media</div>
-        </div>
-      </div>
-
-      <div class="gal-cell gc-b">
-        <img src="./assets/TR1_2089.jpg"
-             alt="Presentación aparato de gimnasio — disciplina y esfuerzo">
-        <div class="gal-cap">
-          <span class="gal-cap-tag">Sesión de estudio &amp; Gimnasio</span>
-          <div class="gal-cap-title">Disciplina y esfuerzo</div>
-          <div class="gal-cap-credit">© Israel Cueto — Match Media</div>
-        </div>
-      </div>
-
-
-      <div class="gal-cell gc-c">
-        <img src="./assets/DSC_4057.jpg"
-             alt="Carreras oficiales — Automovilismo">
-        <div class="gal-cap">
-          <span class="gal-cap-tag">Carreras  </span>
-          <div class="gal-cap-title">Automovilismo</div>
-          <div class="gal-cap-credit">© Israel Cueto — Match Media</div>
-        </div>
-      </div>
-
-      <div class="gal-cell gc-d">
-        <img src="./assets/IMG_4190.jpg"
-             alt="Corredora con lentes oscuros celebrando con el brazo arriba">
-        <div class="gal-cap">
-          <span class="gal-cap-tag">Fútbol Americano — Pro Sports, MTY</span>
-          <div class="gal-cap-title">Cruce de meta</div>
-          <div class="gal-cap-credit">© David Hatch — Match Media</div>
-        </div>
-      </div>
-
-
-      <div class="gal-cell gc-e">
-        <img src="./assets/IMG_2307.jpg"
-             alt="Corredora Lululemon">
-        <div class="gal-cap">
-          <span class="gal-cap-tag">Carrera Lululemon — Atletismo</span>
-          <div class="gal-cap-title">Carrera 10k</div>
-          <div class="gal-cap-credit">© David Hatch — Match Media</div>
-        </div>
-      </div>
-
-      <div class="gal-cell gc-f">
-        <img src="./assets/IMG_4968.jpg"
-             alt="Corredora Ibero">
-        <div class="gal-cap">
-          <span class="gal-cap-tag">Carrera Ibero — Atletismo</span>
-          <div class="gal-cap-title">Carrera 5k</div>
-          <div class="gal-cap-credit">© David Hatch — Match Media</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-<!-- Bloque 4.1 Nuestros fotógrafos-->
-<section id="galeria">
-    <div class="wrap">
-      <p class="sec-label">Nuestros Fotógrafos</p>
-      <div class="gal-intro">
-        <h2 class="gal-headline">
-          David<span>Hatch</span>
-        </h2>
-        <div class="gal-grid">
-        <div class="social-links">
-            <!-- Instagram Link -->
-            <a href="https://www.instagram.com/photronomy_/" target="_blank" class="social-link instagram-link">
-                <i class="fab fa-instagram"></i>
-                <span>Instagram</span>
-            </a>
-            <!-- Portfolio Link -->
-            <br>
-            <a href="https://bookdh.github.io/bookdh.matchmedia-a.github.io/" target="_blank" class="social-link portfolio-link">
-                <i class="fas fa-briefcase"></i>
-                <span>Portfolio</span>
-            </a>
-        </div>
-        </div>
-    </div>
-    
-    <div class="gal-intro">
-        <h2 class="gal-headline">
-            Israel<span>Cueto</span>
-          </h2>
-          <div class="gal-grid">
-            <div class="social-links">
-                <!-- Instagram Link -->
-                <a href="https://www.instagram.com/israel_cueto03/" target="_blank" class="social-link instagram-link">
-                    <i class="fab fa-instagram"></i>
-                    <span>Instagram</span>
-                </a>
-                <!-- Portfolio Link -->
-                <br>
-                <a href="https://bookict.github.io/bookic.matchmedia-a.github.io/" target="_blank" class="social-link portfolio-link">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Portfolio</span>
-                </a>
-            </div>
-      </div>
-    
-
-</section>
-
-<!-- BLOQUE 5: TRABAJEMOS JUNTOS -->
-<section id="contacto">
-  <div class="wrap">
-    <p class="sec-label">Trabajemos Juntos</p>
-    <div class="contact-grid">
-
-      <div class="contact-left">
-        <h2 class="c-headline">
-          Tu<br><em>Match Point.</em>
-        </h2>
-        <span class="c-headline-sub">— capturemos el momento irrepetible.</span>
-        <p>Cuéntanos tu historia antes de que levantemos el lente. Trabajamos con equipos, marcas, atletas y organizadores de eventos deportivos a todos los niveles.</p>
-        <!-- PUNTO 4: email imponente y limpio -->
-        <div class="c-email-block">
-          <span class="c-email-label">Contáctanos</span>
-          <a href="mailto:contacto@matchmedia.agency" class="c-email">contacto@matchmedia.agency</a>
-        </div>
-      </div>
-
-      <!-- FAQ Accordion -->
-      <div class="faq-stack">
-
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            <span class="faq-q-text">¿Cómo puedo cotizar una sesión individual o de equipo?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            Escríbenos directamente a nuestro correo especificando la disciplina, fecha y lugar del evento para enviarte una propuesta a la medida de tus necesidades.
-          </div>
-        </div>
-
-        <!-- PUNTO 4: respuesta de eventos modificada -->
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            <span class="faq-q-text">¿Qué tipo de eventos multidisciplinarios cubren?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            Nuestra cobertura abarca desde carreras de running, sesiones de yoga, gimnasia, hasta partidos de basketball, football, baseball, y coberturas editoriales completas.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            <span class="faq-q-text">¿Es posible comprar material fotográfico de su portafolio?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            Sí, el material fotográfico de nuestras coberturas está disponible para compra directa en alta resolución o licenciamiento comercial. Puedes explorar las galerías disponibles, elegir las imágenes de tu interés y completar la adquisición directamente en nuestra plataforma.
-          </div>
-        </div>
-
-        <!-- PUNTO 4: última pregunta modificada -->
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            <span class="faq-q-text">¿Cómo se puede trabajar con Match Media?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            Ofrecemos dos esquemas de colaboración: como cliente, puedes contratarnos para coberturas puntuales, campañas editoriales o proyectos a largo plazo. Como talento, si eres fotógrafo con portafolio multidisciplinario y buscas sumarte a nuestra red de asociados, escríbenos con tu trabajo a contacto@matchmedia.agency.
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER — PUNTO 5 -->
-<footer>
-  <!-- "MATCH MEDIA" sin AGENCY -->
-  <div class="footer-brand">Match <span>Media</span></div>
-  <div class="footer-slogan">Framing the match.</div>
-  <div class="footer-info">© 2025 · contacto@matchmedia.agency</div>
-</footer>
-
-<script>
-function toggleFaq(btn) {
-  const item = btn.parentElement;
-  const isOpen = item.classList.contains('open');
-  document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
-  if (!isOpen) item.classList.add('open');
-}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Match Media · Agencia de fotografía deportiva</title>
+  <meta name="description"
+    content="Match Media es una agencia internacional de fotografía deportiva. Cobertura de eventos, atletas y book de atletas: soccer, american football, running, basketball, racing y box.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Match Media · Framing the match.">
+  <meta property="og:description"
+    content="Agencia internacional de fotografía deportiva. Cotiza tu cobertura o compra tus fotos.">
+  <meta property="og:image" content="assets/DSC_9913.jpg">
+  <meta name="theme-color" content="#222E40">
+  <!-- Datos estructurados para Google (no es código, es información) -->
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Match Media","slogan":"Framing the match.","url":"https://www.matchmedia.agency/","email":"contacto@matchmedia.agency","sameAs":["https://www.instagram.com/matchmedia_agency/"]}
 </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --cr: #F6F1DC;
+      --an: #222E40;
+      --na: #FF8040;
+      --gr: #8E8E8C;
+      --tx: #454243;
+      --ln: rgba(34, 46, 64, .13);
+      --soft: #EFE8CC
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px
+    }
+
+    body {
+      background: var(--cr);
+      color: var(--tx);
+      font-family: 'Barlow', system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #e3dcc1
+    }
+
+    h1,
+    h2,
+    h3,
+    .os {
+      font-family: 'Oswald', 'Arial Narrow', sans-serif;
+      text-transform: uppercase;
+      line-height: 1.02;
+      color: var(--an)
+    }
+
+    h2 {
+      font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+      font-weight: 700
+    }
+
+    h3 {
+      font-size: 1.35rem;
+      font-weight: 600
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 40px)
+    }
+
+    section {
+      padding: clamp(72px, 9vw, 112px) 0
+    }
+
+    .kick {
+      font: 600 .78rem 'Oswald';
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--na)
+    }
+
+    .head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px 40px;
+      margin-bottom: 44px
+    }
+
+    .head h2 {
+      margin-top: 10px
+    }
+
+    .head p {
+      max-width: 46ch
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: 500 .95rem 'Oswald';
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 14px 24px;
+      border-radius: 10px;
+      background: var(--an);
+      color: #fff;
+      transition: background .2s, color .2s
+    }
+
+    .btn:hover {
+      background: var(--na)
+    }
+
+    .btn.na {
+      background: var(--na)
+    }
+
+    .btn.na:hover {
+      background: var(--an)
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--an);
+      box-shadow: inset 0 0 0 1.5px var(--an)
+    }
+
+    .btn.ghost:hover {
+      background: var(--an);
+      color: #fff
+    }
+
+    .btn.sm {
+      padding: 9px 16px;
+      font-size: .85rem
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px
+    }
+
+    a:focus-visible,
+    label:focus-visible {
+      outline: 3px solid var(--na);
+      outline-offset: 3px
+    }
+
+    .skip {
+      position: absolute;
+      left: -999px
+    }
+
+    .skip:focus {
+      left: 12px;
+      top: 12px;
+      z-index: 99;
+      background: #fff;
+      padding: 8px 12px
+    }
+
+    /* ===== Header ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--an);
+      color: #fff
+    }
+
+    header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 68px
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 600 1.05rem 'Oswald';
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #fff
+    }
+
+    header nav {
+      display: flex;
+      gap: 28px;
+      font: 500 .9rem 'Oswald';
+      letter-spacing: .06em;
+      text-transform: uppercase
+    }
+
+    header nav a:hover {
+      color: var(--na)
+    }
+
+    .hd-r {
+      display: flex;
+      align-items: center;
+      gap: 18px
+    }
+
+    .hd-r .shop {
+      font: 500 .9rem 'Oswald';
+      letter-spacing: .06em;
+      text-transform: uppercase
+    }
+
+    .hd-r .shop:hover {
+      color: var(--na)
+    }
+
+    .burger {
+      display: none;
+      font: 500 .9rem 'Oswald';
+      letter-spacing: .06em;
+      text-transform: uppercase
+    }
+
+    @media(max-width:980px) {
+
+      header nav,
+      .hd-r .shop {
+        display: none
+      }
+
+      .burger {
+        display: block
+      }
+    }
+
+    @media(max-width:480px) {
+      .logo .lt {
+        display: none
+      }
+    }
+
+    #menu {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--an);
+      color: #fff;
+      padding: 20px clamp(20px, 4vw, 40px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity .2s
+    }
+
+    #menu:target {
+      visibility: visible;
+      opacity: 1
+    }
+
+    #menu .x {
+      align-self: flex-end;
+      font: 500 .9rem 'Oswald';
+      text-transform: uppercase;
+      margin-bottom: 24px
+    }
+
+    #menu .big {
+      font: 700 2.3rem/1.2 'Oswald';
+      text-transform: uppercase
+    }
+
+    #menu .big:hover {
+      color: var(--na)
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding: clamp(40px, 6vw, 72px) 0 0
+    }
+
+    .hero .grid {
+      display: grid;
+      gap: 40px;
+      align-items: center
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 8vw, 6.6rem);
+      font-weight: 700;
+      margin-top: 14px
+    }
+
+    .hero h1 span {
+      color: var(--na)
+    }
+
+    .hero p.sub {
+      margin-top: 22px;
+      max-width: 46ch;
+      font-size: 1.15rem
+    }
+
+    .hero .btns {
+      margin-top: 30px
+    }
+
+    .hero .note {
+      margin-top: 16px;
+      font-size: .9rem;
+      color: var(--gr)
+    }
+
+    .mosaic {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      height: clamp(380px, 46vw, 560px)
+    }
+
+    .mosaic div {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative
+    }
+
+    .mosaic div:first-child {
+      grid-row: span 2
+    }
+
+    .mosaic small {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(34, 46, 64, .85);
+      color: var(--cr);
+      font-size: .72rem;
+      padding: 4px 9px;
+      border-radius: 6px
+    }
+
+    @media(min-width:960px) {
+      .hero .grid {
+        grid-template-columns: 1fr 1.05fr
+      }
+    }
+
+    /* Disciplinas (barra) */
+    .disc {
+      margin-top: clamp(48px, 6vw, 72px);
+      border-top: 1px solid var(--ln);
+      border-bottom: 1px solid var(--ln)
+    }
+
+    .disc .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 34px;
+      justify-content: space-between;
+      padding-top: 20px;
+      padding-bottom: 20px;
+      font: 500 .95rem 'Oswald';
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--an)
+    }
+
+    .disc span::before {
+      content: "●";
+      color: var(--na);
+      font-size: .55em;
+      margin-right: 10px;
+      vertical-align: 3px
+    }
+
+    /* ===== Coberturas recientes (prueba) ===== */
+    .proof {
+      background: var(--an);
+      color: var(--cr);
+      padding: 28px 0
+    }
+
+    .proof .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 40px
+    }
+
+    .proof .kick {
+      color: var(--na)
+    }
+
+    .proof ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 34px;
+      font: 500 1rem 'Oswald';
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: #fff
+    }
+
+    /* ===== Servicios ===== */
+    .svc {
+      display: grid;
+      gap: 16px
+    }
+
+    .svc article {
+      background: #fff;
+      border-radius: 18px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      border-top: 4px solid var(--an)
+    }
+
+    .svc article:nth-child(4) {
+      background: var(--an);
+      border-top-color: var(--na)
+    }
+
+    .svc article:nth-child(4) h3,
+    .svc article:nth-child(4) p {
+      color: #fff
+    }
+
+    .svc .n {
+      font: 600 .8rem 'Oswald';
+      letter-spacing: .14em;
+      color: var(--na)
+    }
+
+    .svc h3 {
+      margin-top: 10px
+    }
+
+    .svc p {
+      margin-top: 12px;
+      flex: 1
+    }
+
+    .svc .for {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--ln);
+      font-size: .88rem;
+      color: var(--gr)
+    }
+
+    .svc article:nth-child(4) .for {
+      border-color: rgba(255, 255, 255, .15);
+      color: var(--cr)
+    }
+
+    .svc .for b {
+      color: var(--an);
+      font-weight: 600
+    }
+
+    .svc article:nth-child(4) .for b {
+      color: var(--na)
+    }
+
+    .svc a.lnk {
+      margin-top: 18px;
+      font: 500 .85rem 'Oswald';
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--na)
+    }
+
+    @media(min-width:720px) {
+      .svc {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    @media(min-width:1100px) {
+      .svc {
+        grid-template-columns: repeat(4, 1fr)
+      }
+    }
+
+    /* ===== Portafolio con filtros (CSS, sin JavaScript) ===== */
+    .f {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px
+    }
+
+    .tabs label {
+      cursor: pointer;
+      padding: 9px 18px;
+      border-radius: 99px;
+      border: 1.5px solid var(--ln);
+      font: 500 .85rem 'Oswald';
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--an);
+      user-select: none
+    }
+
+    .tabs label:hover {
+      border-color: var(--an)
+    }
+
+    .port {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: clamp(150px, 22vw, 270px);
+      grid-auto-flow: dense;
+      gap: 10px
+    }
+
+    .port figure {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden
+    }
+
+    .port figure.t {
+      grid-row: span 2
+    }
+
+    .port figure.w {
+      grid-column: span 2
+    }
+
+    @media(min-width:900px){.port figure.mid{grid-column:2 / span 2}}
+
+    .port figcaption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 36px 14px 12px;
+      background: linear-gradient(transparent, rgba(34, 46, 64, .85));
+      color: #fff;
+      font-size: .82rem;
+      opacity: 0;
+      transition: opacity .25s
+    }
+
+    .port figcaption b {
+      display: block;
+      font: 500 1rem 'Oswald';
+      text-transform: uppercase;
+      letter-spacing: .03em
+    }
+
+    .port figure:hover figcaption {
+      opacity: 1
+    }
+
+    @media(hover:none) {
+      .port figcaption {
+        opacity: 1
+      }
+    }
+
+    @media(min-width:900px) {
+      .port {
+        grid-template-columns: repeat(4, 1fr)
+      }
+    }
+
+    .port-cta {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 20px 24px
+    }
+
+    .port-cta p {
+      font-weight: 500;
+      color: var(--an)
+    }
+
+    /* ===== Proceso ===== */
+    #proceso {
+      background: #fff
+    }
+
+    .steps {
+      display: grid;
+      gap: 16px;
+      counter-reset: s;
+      list-style: none
+    }
+
+    .steps li {
+      position: relative;
+      padding: 28px 24px 24px;
+      border-radius: 16px;
+      background: var(--cr)
+    }
+
+    .steps li::before {
+      counter-increment: s;
+      content: "0" counter(s);
+      font: 700 2.6rem/1 'Oswald';
+      color: var(--na)
+    }
+
+    .steps h3 {
+      margin-top: 14px
+    }
+
+    .steps p {
+      margin-top: 8px;
+      font-size: .96rem
+    }
+
+    @media(min-width:760px) {
+      .steps {
+        grid-template-columns: repeat(4, 1fr)
+      }
+    }
+
+    /* ===== Por qué ===== */
+    .why {
+      display: grid;
+      gap: 44px;
+      align-items: center
+    }
+
+    .why .ph {
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      position: relative
+    }
+
+    .why ul {
+      list-style: none;
+      margin-top: 30px;
+      border-top: 1px solid var(--ln)
+    }
+
+    .why li {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 6px 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--ln)
+    }
+
+    .why li span {
+      font: 700 1.6rem/1 'Oswald';
+      color: var(--na);
+      grid-row: span 2
+    }
+
+    .why li b {
+      font: 600 1.15rem 'Oswald';
+      text-transform: uppercase;
+      color: var(--an)
+    }
+
+    @media(min-width:900px) {
+      .why {
+        grid-template-columns: .9fr 1.1fr;
+        gap: 72px
+      }
+    }
+
+    /* ===== Equipo + red ===== */
+    .team {
+      display: grid;
+      gap: 16px
+    }
+
+    .team article {
+      border-radius: 18px;
+      padding: 30px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      justify-content: space-between
+    }
+
+    .team .role {
+      font-size: .9rem;
+      color: var(--gr)
+    }
+
+    .team h3 {
+      font-size: 2rem;
+      margin-top: 4px
+    }
+
+    .team .lk {
+      display: flex;
+      gap: 22px;
+      font: 500 .85rem 'Oswald';
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    .team .lk a {
+      border-bottom: 1.5px solid var(--na);
+      padding-bottom: 2px
+    }
+
+    .team .lk a:hover {
+      color: var(--na)
+    }
+
+    .team article.join {
+      background: var(--an);
+      color: var(--cr)
+    }
+
+    .team article.join h3 {
+      color: #fff;
+      font-size: 1.6rem
+    }
+
+    @media(min-width:860px) {
+      .team {
+        grid-template-columns: 1fr 1fr 1fr
+      }
+    }
+
+    /* ===== FAQ ===== */
+    .faqg {
+      display: grid;
+      gap: 40px
+    }
+
+    .faq {
+      border-top: 1px solid var(--ln)
+    }
+
+    .faq details {
+      border-bottom: 1px solid var(--ln)
+    }
+
+    .faq summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0;
+      font-weight: 600;
+      color: var(--an);
+      font-size: 1.05rem
+    }
+
+    .faq summary::-webkit-details-marker {
+      display: none
+    }
+
+    .faq summary::after {
+      content: "+";
+      color: var(--na);
+      font-size: 1.5rem;
+      line-height: 1;
+      transition: transform .2s
+    }
+
+    .faq details[open] summary::after {
+      transform: rotate(45deg)
+    }
+
+    .faq details p {
+      padding: 0 0 22px;
+      max-width: 64ch
+    }
+
+    .faq a {
+      color: var(--na);
+      text-decoration: underline
+    }
+
+    @media(min-width:900px) {
+      .faqg {
+        grid-template-columns: .8fr 1.2fr;
+        gap: 72px
+      }
+    }
+
+    /* ===== CTA final ===== */
+    .cta {
+      background: var(--an);
+      color: var(--cr);
+      border-radius: 28px;
+      margin: 0 clamp(12px, 2vw, 24px);
+      padding: clamp(56px, 8vw, 96px) 0;
+      text-align: center
+    }
+
+    .cta h2 {
+      color: #fff;
+      font-size: clamp(2.6rem, 7vw, 5.4rem)
+    }
+
+    .cta h2 span {
+      color: var(--na)
+    }
+
+    .cta p {
+      margin: 18px auto 0;
+      max-width: 52ch;
+      font-size: 1.1rem
+    }
+
+    .cta .btns {
+      justify-content: center;
+      margin-top: 30px
+    }
+
+    .cta .btn.ghost {
+      color: #fff;
+      box-shadow: inset 0 0 0 1.5px #fff
+    }
+
+    .cta .btn.ghost:hover {
+      background: #fff;
+      color: var(--an)
+    }
+
+    .cta .mail {
+      display: inline-block;
+      margin-top: 24px;
+      font: 500 1.2rem 'Oswald';
+      color: var(--na);
+      letter-spacing: .03em
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      padding: 56px 0 32px;
+      font-size: .92rem
+    }
+
+    footer .cols {
+      display: grid;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--ln)
+    }
+
+    footer h4 {
+      font: 600 .78rem 'Oswald';
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gr);
+      margin-bottom: 12px
+    }
+
+    footer ul {
+      list-style: none;
+      display: grid;
+      gap: 6px
+    }
+
+    footer a:hover {
+      color: var(--na)
+    }
+
+    .item.tall{grid-row:span 2}
+
+    footer .brand p {
+      margin-top: 10px;
+      max-width: 30ch
+    }
+
+    footer .bot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 22px;
+      color: var(--gr);
+      font-size: .85rem
+    }
+
+    @media(min-width:760px) {
+      footer .cols {
+        grid-template-columns: 1.5fr 1fr 1fr 1fr
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="Match Media, inicio">
+        <svg width="62" viewBox="0 0 112 40" aria-hidden="true">
+          <path
+            d="M6 2h100a4 4 0 0 1 4 4v6a5 5 0 0 0 0 10v12a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V22a5 5 0 0 0 0-10V6a4 4 0 0 1 4-4z"
+            fill="none" stroke="#fff" stroke-width="2.4" /><text x="56" y="29" text-anchor="middle" font-family="Oswald"
+            font-weight="700" font-size="22" fill="#fff">M<tspan fill="#FF8040">·</tspan>M</text>
+        </svg>
+        <span class="lt">Match Media</span>
+      </a>
+      <nav aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="hd-r">
+        <a class="shop" href="https://matchmedia.pixieset.com/" target="_blank" rel="noopener">Tienda ↗</a>
+        <a class="btn na sm" href="#cotizar">Cotizar</a>
+        <a class="burger" href="#menu">Menú</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú móvil: se abre con #menu (:target), sin JavaScript -->
+  <div id="menu" aria-label="Menú">
+    <a class="x" href="#_">Cerrar ✕</a>
+    <a class="big" href="#servicios">Servicios</a>
+    <a class="big" href="#portafolio">Portafolio</a>
+    <a class="big" href="#proceso">Proceso</a>
+    <a class="big" href="#equipo">Equipo</a>
+    <a class="big" href="#faq">FAQ</a>
+    <a class="big" style="color:var(--na)" href="https://matchmedia.pixieset.com/" target="_blank"
+      rel="noopener">Tienda Digital ↗</a>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ HERO: qué hacemos + 2 acciones ============ -->
+    <section class="hero">
+      <div class="wrap grid">
+        <div>
+          <div class="kick">Agencia internacional · Fotografía deportiva</div>
+          <h1>Framing<br>the match<span>.</span></h1>
+          <p class="sub">Fotografiamos el deporte desde adentro: el músculo que tiembla antes del arranque, el rostro
+            que se quiebra antes de que el marcador lo confirme. Cobertura editorial para marcas, organizadores y
+            atletas.</p>
+          <div class="btns">
+            <a class="btn na" href="#cotizar">Cotizar una cobertura</a>
+            <a class="btn ghost" href="https://matchmedia.pixieset.com/" target="_blank"
+              rel="noopener">Comprar mis fotos ↗</a>
+          </div>
+          <p class="note">¿Corriste o jugaste en un evento que cubrimos? Tus fotos están en la Tienda Digital.</p>
+        </div>
+        <div class="mosaic" aria-label="Fotos destacadas">
+          <div><img src="assets/soccer2_lewa.jpg" alt="Robert Lewandowski, Chicago Fire FC"><small>MLS</small></div>
+          <div><img src="assets/americano3_ccm.jpg" alt="Borregos CCM" loading="lazy"><small>ONEFA</small></div>
+          <div><img src="assets/racing1_f1.jpg" alt="Automovilismo" loading="lazy"><small>F1</small></div>
+        </div>
+      </div>
+      <div class="disc" aria-label="Disciplinas">
+        <div class="wrap">
+          <span>Soccer &amp; Pro Sports</span><span>American Football</span><span>Running &amp;
+            Trail</span><span>Basketball</span><span>Racing</span><span>Box</span><span>Editorial</span>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- ============ SERVICIOS ============ -->
+    <section id="servicios">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <div class="kick">Servicios</div>
+            <h2>Lo que hacemos</h2>
+          </div>
+          <p>Cobertura editorial e independiente de eventos deportivos de alto rendimiento, más servicios fotográficos
+            bajo demanda. Cada proyecto con cotización personalizada.</p>
+        </div>
+        <div class="svc">
+          <article>
+            <div class="n">01</div>
+            <h3>Cobertura de eventos</h3>
+            <p>Carreras, torneos y partidos cubiertos de principio a fin, con entrega editorial.</p>
+            <div class="for"><b>Ideal para:</b> organizadores, ligas y marcas patrocinadoras.</div>
+            <a class="lnk" href="#cotizar">Cotizar →</a>
+          </article>
+          <article>
+            <div class="n">02</div>
+            <h3>Cobertura de atletas</h3>
+            <p>Acompañamos a un atleta o equipo en entrenamientos, competencias y momentos clave.</p>
+            <div class="for"><b>Ideal para:</b> atletas, equipos y clubes.</div>
+            <a class="lnk" href="#cotizar">Cotizar →</a>
+          </article>
+          <article>
+            <div class="n">03</div>
+            <h3>Book de atletas</h3>
+            <p>Sesión dirigida para crear el portafolio visual que abre patrocinios y convocatorias.</p>
+            <div class="for"><b>Ideal para:</b> atletas que buscan patrocinio o representación.</div>
+            <a class="lnk" href="#cotizar">Cotizar →</a>
+          </article>
+          <article>
+            <div class="n">04</div>
+            <h3>Venta y licencia de fotos</h3>
+            <p>Las fotos de nuestras coberturas, en alta resolución para uso personal o con licencia comercial.</p>
+            <div class="for"><b>Ideal para:</b> participantes, medios y marcas.</div>
+            <a class="lnk" href="https://matchmedia.pixieset.com/" target="_blank" rel="noopener">Ir a la
+              Tienda ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTAFOLIO (filtros con CSS) ============ -->
+    <section id="portafolio" style="padding-top:0">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <div class="kick">Portafolio</div>
+            <h2>El campo es nuestro estudio</h2>
+          </div>
+          <p>Una selección por disciplina. Para ver más trabajo reciente, síguenos en Instagram.</p>
+        </div>
+
+        <!-- Para agregar una foto: copia un <figure>, cambia la imagen y la clase c-(disciplina).
+         t = vertical (ocupa 2 filas) · w = panorámica (ocupa 2 columnas) -->
+        <input class="f" type="radio" name="d" id="d-all" checked>
+        <input class="f" type="radio" name="d" id="d-soccer">
+        <input class="f" type="radio" name="d" id="d-af">
+        <input class="f" type="radio" name="d" id="d-run">
+        <input class="f" type="radio" name="d" id="d-bask">
+        <input class="f" type="radio" name="d" id="d-race">
+        <input class="f" type="radio" name="d" id="d-box">
+        <div class="tabs">
+          <label for="d-all">Todo</label><label for="d-soccer">Soccer</label><label for="d-af">American
+            Football</label><label for="d-run">Running</label><label for="d-bask">Basketball</label><label
+            for="d-race">Racing</label><label for="d-box">Box</label>
+        </div>
+        <div class="port">
+          <figure class="c-af tall"><img src="assets/americano1_leones.jpg" alt="Receptor en acción, Anáhuac vs UVM"
+              loading="lazy">
+            <figcaption><b>ONEFA</b>Anáhuac vs UVM</figcaption>
+          </figure>
+          <figure class="c-soccer"><img src="assets/soccer1_carrasquilla.jpg" alt="" loading="lazy">
+            <figcaption><b>Football</b>Liga MX Varonil</figcaption>
+          </figure>
+          <figure class="c-run w mid"><img src="assets/chicago3.jpg" alt="Chicago Marathon" loading="lazy">
+            <figcaption><b>Chicago Marathon</b>Running</figcaption>
+          </figure>
+          <figure class="c-bask t"><img src="assets/basquet1_diablos.jpg" alt="Basketball" loading="lazy">
+            <figcaption><b>Basketball</b>Diablos</figcaption>
+          </figure>
+          <figure class="c-race w"><img src="assets/racing2_porsche.jpg" alt="Racing" loading="lazy">
+            <figcaption><b>Racing</b>Automovilismo</figcaption>
+          </figure>
+          <figure class="c-box"><img src="assets/box1.jpg" alt="Box varonil" loading="lazy">
+            <figcaption><b>Box</b>Varonil</figcaption>
+          </figure>
+          <figure class="c-soccer t"><img src="assets/soccerfem1_pumas.jpg" alt="Fútbol femenil" loading="lazy">
+            <figcaption><b>Football</b>Liga MX Femenil</figcaption>
+          </figure>
+          <figure class="c-run"><img src="assets/_MG_0313.jpg" alt="Liga MX" loading="lazy">
+            <figcaption><b>Football</b>Liga MX Varonil</figcaption>
+          </figure>
+          <figure class="c-af"><img src="assets/americano2_frailes.jpg" alt="American Football" loading="lazy">
+            <figcaption><b>ONEFA</b>&nbsp;</figcaption>
+          </figure>
+          <figure class="c-run t"><img src="assets/chicago2.jpg" alt="Trail" loading="lazy">
+            <figcaption><b>Running &amp; Trail</b>&nbsp;</figcaption>
+          </figure>
+          <figure class="c-box w"><img src="assets/boxfem1.jpg" alt="Box femenil" loading="lazy">
+            <figcaption><b>Box</b>Femenil</figcaption>
+          </figure>
+          <figure class="c-soccer w"><img src="assets/soccer2_xolos.jpg" alt="Soccer varonil" loading="lazy">
+            <figcaption><b>Football</b>Liga MX Varonil</figcaption>
+          </figure>
+          <figure class="c-race w"><img src="assets/boxfem2.jpg" alt="Boxeo Femenil" loading="lazy">
+            <figcaption><b>Boxeo</b>Femenil</figcaption>
+          </figure>
+          <figure class="c-run"><img src="assets/soccer_fem2.jpg" alt="Liga MX Femenil" loading="lazy">
+            <figcaption><b>Football</b>Liga MX Femenil</figcaption>
+          </figure>
+          <figure class="c-bask"><img src="assets/basquet2_diablos.jpg" alt="Basketball, detalle" loading="lazy">
+            <figcaption><b>Basketball</b>Detalle</figcaption>
+          </figure>
+          <figure class="c-soccer"><img src="assets/soccerfem2_charlyn.jpg" alt="Fútbol femenil" loading="lazy">
+            <figcaption><b>Football</b>Liga MX Femenil</figcaption>
+          </figure>
+        </div>
+        <div class="port-cta">
+          <p>¿Estuviste en uno de estos eventos? Encuentra y compra tus fotos.</p>
+          <div class="btns">
+            <a class="btn sm" href="https://www.instagram.com/matchmedia_agency/" target="_blank"
+              rel="noopener">Instagram ↗</a>
+            <a class="btn na sm" href="https://matchmedia.pixieset.com/" target="_blank"
+              rel="noopener">Tienda Digital ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESO ============ -->
+    <section id="proceso">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <div class="kick">Proceso</div>
+            <h2>Cómo trabajamos contigo</h2>
+          </div>
+          <p>Del primer correo a la entrega, sin complicaciones.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Cuéntanos</h3>
+            <p>Escríbenos con la disciplina, la fecha y el lugar del evento.</p>
+          </li>
+          <li>
+            <h3>Propuesta</h3>
+            <p>Te enviamos una propuesta a la medida de lo que necesitas.</p>
+          </li>
+          <li>
+            <h3>Cobertura</h3>
+            <p>Estamos en el campo, el gimnasio, la pista o el estadio, de principio a fin.</p>
+          </li>
+          <li>
+            <h3>Entrega</h3>
+            <p>Recibes el material editado; los participantes pueden comprar sus fotos en la Tienda Digital.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ POR QUÉ MATCH MEDIA ============ -->
+    <section id="porque">
+      <div class="wrap why">
+        <div class="ph"><img src="assets/americano3_ccm2.jpg" alt="American Football" loading="lazy"></div>
+        <div>
+          <div class="kick">¿Por qué Match Media?</div>
+          <h2 style="margin-top:10px">Nuestro nombre no es casualidad</h2>
+          <p style="margin-top:18px;max-width:54ch">Match Media nació de un momento de honestidad profesional:
+            fotógrafos con trayectoria probada que decidieron que el camino prestado ya no era suficiente. Lo que nos
+            mueve no es la imagen técnicamente perfecta, sino la esencia del esfuerzo.</p>
+          <ul>
+            <li><span>I</span><b>El vínculo</b>
+              <p>Entendemos tu historia antes de levantar el lente. El fotógrafo como puente entre el atleta y su
+                audiencia.</p>
+            </li>
+            <li><span>II</span><b>La cobertura</b>
+              <p>Partidos y eventos completos, en cualquier disciplina. La acción es nuestro hábitat.</p>
+            </li>
+            <li><span>III</span><b>El instante</b>
+              <p>Donde la técnica y la emoción colisionan. El disparo que no se puede repetir.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EQUIPO + RED ============ -->
+    <section id="equipo" style="padding-top:0">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <div class="kick">Equipo</div>
+            <h2>Detrás del lente</h2>
+          </div>
+          <p>Cada fotógrafo de la red pasa por una curaduría y trabaja bajo una misma dirección de arte: el mismo
+            estándar en cada cobertura.</p>
+        </div>
+        <div class="team">
+          <article>
+            <div>
+              <div class="role">Fotógrafo · Match Media</div>
+              <h3>David Hatch</h3>
+            </div>
+            <div class="lk"><a href="https://www.instagram.com/photronomy_/" target="_blank" rel="noopener">Instagram
+                ↗</a><a href="https://bookdh.github.io/bookdh.matchmedia-a.github.io/" target="_blank"
+                rel="noopener">Portafolio ↗</a></div>
+          </article>
+          <article>
+            <div>
+              <div class="role">Fotógrafo · Match Media</div>
+              <h3>Israel Cueto</h3>
+            </div>
+            <div class="lk"><a href="https://www.instagram.com/israel_cueto03/" target="_blank" rel="noopener">Instagram
+                ↗</a><a href="https://bookict.github.io/bookic.matchmedia-a.github.io/" target="_blank"
+                rel="noopener">Portafolio ↗</a></div>
+          </article>
+          <article class="join">
+            <div>
+              <div class="kick">Match Media Network</div>
+              <h3 style="margin-top:8px">¿Eres fotógrafo deportivo?</h3>
+              <p style="margin-top:10px">Envíanos tu portafolio multidisciplinario para sumarte a nuestra red de
+                asociados.</p>
+            </div>
+            <a class="btn na sm" style="align-self:flex-start"
+              href="mailto:contacto@matchmedia.agency?subject=Quiero%20sumarme%20a%20Match%20Media%20Network&amp;body=Nombre%3A%0APortafolio%20(link)%3A%0AInstagram%3A%0ADisciplinas%20que%20cubro%3A%0ACiudad%3A">Enviar
+              portafolio</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" style="padding-top:0">
+      <div class="wrap faqg">
+        <div>
+          <div class="kick">Preguntas frecuentes</div>
+          <h2 style="margin-top:10px">Antes de escribirnos</h2>
+          <p style="margin-top:16px;max-width:38ch">¿No encuentras tu respuesta? Escríbenos a <a
+              href="mailto:contacto@matchmedia.agency" style="color:var(--na)">contacto@matchmedia.agency</a>.</p>
+        </div>
+        <!-- name="faq": solo una respuesta abierta a la vez (HTML nativo) -->
+        <div class="faq">
+          <details name="faq" open>
+            <summary>¿Cómo cotizo una sesión individual o de equipo?</summary>
+            <p>Escríbenos a nuestro correo con la disciplina, la fecha y el lugar del evento, y te enviamos una
+              propuesta a la medida. El botón “Cotizar” abre un correo con esos datos listos para llenar.</p>
+          </details>
+          <details name="faq">
+            <summary>¿Qué tipo de eventos cubren?</summary>
+            <p>Desde carreras de running, sesiones de yoga y gimnasia hasta partidos de basketball, football y baseball,
+              además de coberturas editoriales completas.</p>
+          </details>
+          <details name="faq">
+            <summary>Participé en un evento, ¿dónde encuentro mis fotos?</summary>
+            <p>En nuestra <a href="https://matchmediaagency.pic-time.com/client" target="_blank" rel="noopener">Tienda
+                Digital</a>. Ahí puedes explorar las galerías, elegir tus imágenes y comprarlas en alta resolución.</p>
+          </details>
+          <details name="faq">
+            <summary>¿Puedo licenciar una foto para uso comercial?</summary>
+            <p>Sí. El material de nuestras coberturas está disponible con licencia comercial. Escríbenos indicando la
+              foto y el uso que le darás.</p>
+          </details>
+          <details name="faq">
+            <summary>¿Cómo puedo trabajar con Match Media?</summary>
+            <p>Como cliente, para coberturas puntuales, campañas editoriales o proyectos a largo plazo. Como fotógrafo,
+              enviándonos tu portafolio para sumarte a la red.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL (cotización por correo, sin formulario ni backend) ============ -->
+    <section id="cotizar" style="padding:0 0 24px">
+      <div class="cta">
+        <div class="wrap">
+          <div class="kick">Cotiza tu cobertura</div>
+          <h2 style="margin-top:12px">Tu match <span>point</span></h2>
+          <p>Capturemos el momento irrepetible. Cuéntanos la disciplina, la fecha y el lugar, y te respondemos con una
+            propuesta a la medida.</p>
+          <div class="btns">
+            <a class="btn na"
+              href="mailto:contacto@matchmedia.agency?subject=Cotizaci%C3%B3n%20de%20cobertura&amp;body=Hola%20Match%20Media%2C%0A%0ADisciplina%3A%0AFecha%3A%0ALugar%3A%0ATipo%20de%20servicio%20(evento%20%2F%20atleta%20%2F%20book)%3A%0ANombre%20y%20tel%C3%A9fono%3A%0A%0AGracias.">Solicitar
+              cotización</a>
+            <a class="btn ghost" href="https://matchmediaagency.pic-time.com/client" target="_blank"
+              rel="noopener">Comprar fotos ↗</a>
+          </div>
+          <a class="mail" href="mailto:contacto@matchmedia.agency">contacto@matchmedia.agency</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div class="brand">
+          <span class="os" style="font-size:1.4rem;font-weight:700">Match<span
+              style="color:var(--na)">·</span>Media</span>
+          <p>Agencia internacional de fotografía deportiva. Framing the match.</p>
+        </div>
+        <div>
+          <h4>Agencia</h4>
+          <ul>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#proceso">Proceso</a></li>
+            <li><a href="#porque">Nosotros</a></li>
+            <li><a href="#equipo">Equipo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Fotos</h4>
+          <ul>
+            <li><a href="#portafolio">Portafolio</a></li>
+            <li><a href="https://matchmediaagency.pic-time.com/client" target="_blank" rel="noopener">Tienda Digital
+                ↗</a></li>
+            <li><a href="#faq">Licencias</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:contacto@matchmedia.agency">contacto@matchmedia.agency</a></li>
+            <li><a href="https://www.instagram.com/matchmedia_agency/" target="_blank" rel="noopener">@matchmedia_agency
+                ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="bot">
+        <span>© 2026 Match Media. Todas las fotografías están protegidas por derechos de autor.</span>
+        <a href="#top">Volver arriba ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Filtros del portafolio (CSS puro): cada opción oculta lo que no coincide -->
+  <style>
+    #d-all:checked~.tabs label[for=d-all],
+    #d-soccer:checked~.tabs label[for=d-soccer],
+    #d-af:checked~.tabs label[for=d-af],
+    #d-run:checked~.tabs label[for=d-run],
+    #d-bask:checked~.tabs label[for=d-bask],
+    #d-race:checked~.tabs label[for=d-race],
+    #d-box:checked~.tabs label[for=d-box] {
+      background: var(--an);
+      border-color: var(--an);
+      color: #fff
+    }
+
+    #d-soccer:checked~.port figure:not(.c-soccer),
+    #d-af:checked~.port figure:not(.c-af),
+    #d-run:checked~.port figure:not(.c-run),
+    #d-bask:checked~.port figure:not(.c-bask),
+    #d-race:checked~.port figure:not(.c-race),
+    #d-box:checked~.port figure:not(.c-box) {
+      display: none
+    }
+  </style>
 </body>
+
 </html>
